@@ -7,7 +7,11 @@ base_router = APIRouter(
 )
 
 @base_router.get("/")
-def read_root():
+async def read_root():
     app_name = os.getenv("APP_NAME")
     app_version = os.getenv("APP_VERSION")
-    return {"message": f"Welcome to {app_name} version {app_version}!"}
+    return {
+        "message": "Welcome to the RAG App!",
+        "app_name": app_name,
+        "app_version": app_version
+        }
